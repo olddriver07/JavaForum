@@ -1,0 +1,46 @@
+# Per-user Xcode state and local workflow instructions
+.DS_Store
+xcuserdata/
+*.xcuserstate
+/AGENTS.md
+/Local.xcconfig
+*.local.xcconfig
+.env
+.env.*
+*.log
+
+# Build outputs and local archives
+.build/
+.swiftpm/
+DerivedData/
+build/
+Builds/
+Artifacts/
+*.xcarchive/
+*.xcresult/
+*.dSYM/
+*.dSYM.zip
+*.ipa
+*.app/
+*.xctest/
+*.xcappdata/
+*.xccheckout
+*.xcscmblueprint
+*.hmap
+*.zip
+
+# Credentials, provisioning, device data and local exports
+P12Certificate/
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.p8
+*.pfx
+*.cer
+*.pem
+*.key
+*.keychain*
+*.xcconfig.local
+*.cookies
+*.har
+JavaForum-*.json
