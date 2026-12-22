@@ -15,7 +15,8 @@ concurrency:
 
 jobs:
   ipa:
-    runs-on: macos-15
+    # Use the Intel pool to avoid macOS arm64 queue exhaustion. Target remains iPhone.
+    runs-on: macos-15-intel
     timeout-minutes: 25
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
@@ -73,3 +74,14 @@ jobs:
             --target "$GITHUB_SHA" --latest \
             --title "JavaForum · Build ${GITHUB_RUN_NUMBER}" \
             --notes "适用于 iOS 18 及以上。下载 JavaForum-unsigned.ipa 后请自行签名。源码提交 ${GITHUB_SHA}。"
+
+      - name: Check published downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download "build-${GITHUB_RUN_NUMBER}" --dir published \
+            --pattern JavaForum-unsigned.ipa --pattern JavaForum-unsigned.ipa.sha256
+          cmp JavaForum-unsigned.ipa published/JavaForum-unsigned.ipa
+          cmp JavaForum-unsigned.ipa.sha256 published/JavaForum-unsigned.ipa.sha256
